@@ -1,0 +1,25 @@
+- name: Lataa UFW
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: true
+
+- name: Saapuva liikenne esto
+  community.general.ufw:
+     direction: incoming
+     policy: deny
+
+- name: Lähtevä liikenne sallinta
+  community.general.ufw:
+     direction: outgoing
+     policy: allow
+
+- name: SSH-yhteyden sallinta
+  community.general.ufw:
+     rule: allow
+     port: "22"
+     proto: tcp
+
+- name: UFW käyttöönotto
+  community.general.ufw:
+     state: enabled
