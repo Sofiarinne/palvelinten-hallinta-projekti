@@ -28,3 +28,6 @@ Teimme tarvittavat alkuasetukset:
 ### Snapshot
 
 Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa kone on vielä puhdas, ja voimme playbookilla todeta, että se toimii ja tuloksiksi tuli changed eikä ajo ole vain idempotentti.
+
+<img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
+
