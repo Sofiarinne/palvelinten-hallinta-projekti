@@ -31,3 +31,44 @@ Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-a
 
 <img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
 
+### Palomuurin asennus automaattisesti
+Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: community.general.ufw module – Manage firewall with UFW.
+`ansible/roles/palomuuri/tasks/main.yml` polkuun asetetaan seuraavat asetukset:
+
+```yaml
+- name: Lataa UFW
+  ansible.builtin.apt:
+  name: ufw
+  state: present
+  update_cache: true
+
+- name: Saapuva liikenne esto
+  community.general.ufw:
+     direction: incoming
+     policy: deny
+
+- name: Lähtevä liikenne sallinta
+  community.general.ufw:
+     direction: outgoing
+     policy: allow
+
+- name: SSH-yhteyden sallinta
+  community.general.ufw:
+     rule: allow
+     port: "22"
+     proto: tcp
+
+- name: UFW käyttöönotto
+  community.general.ufw:
+     state: enabled
+```
+
+* `Lataa UFW` kohta varmistaa, että UFW on asennettuna ja päivittää APT-pakettien tiedot ennen asennusta.
+* `Saapuva liikenne esto` estää ulkopuolelta tulevan liikenteen.
+* `Lähtevä liikenne sallinta` sallii koneen muodostaa yhteyksiä ulospäin.
+* `SSH-yhteyden sallinta`, SSH käyttää TCP-protokollaa portissa 22 oletuksena, jonka takia sen käyttö sallitaan tässä. SSH:n käyttämän portin liikenne piti sallia palomuurissa, jotta palvelinta voitaisiin hallita etänä SSH yhteyden avulla.
+* `UFW käyttöönotto` aktivoi määritellyt säännöt.
+
+
+## Lähteet
+* Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
