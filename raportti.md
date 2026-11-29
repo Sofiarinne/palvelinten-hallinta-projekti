@@ -23,4 +23,4 @@ Teimme tarvittavat alkuasetukset:
 
 -Hosts.ini -tiedostoon määritimme hallittaviksi koneiksi localhost sekä määritimme `ansible_python_interpreter=/usr/bin/python3` asetuksella python-tulkin.
 
--Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä rooleihin tietoturva -roolin.
+-Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä rooleihin lisäsimme tietoturva -roolin.
