@@ -32,7 +32,7 @@ Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-a
 <img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
 
 ### Palomuurin asennus automaattisesti
-Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: community.general.ufw module – Manage firewall with UFW.
+Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: community.general.ufw module – Manage firewall with UFW (n.d).
 `ansible/roles/palomuuri/tasks/main.yml` polkuun asetetaan seuraavat asetukset:
 
 ```yaml
