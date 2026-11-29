@@ -1,0 +1,5 @@
+- name: Asenna OpenSSH-palvelin
+  apt:
+      name: openssh-server
+      state: present
+      update_cache: true

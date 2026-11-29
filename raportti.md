@@ -15,7 +15,7 @@ ja kloonasimme repositorion koneisiimme.
 Kloonauksen yhteydessä koneillemme tuli automaattisesti palvelinten-hallinta-projekti -niminen kansio, jonka sisään loimme ansible -kansion, jonka 
 sisään aloimme työstämään projektia.
 
-<img width="206" height="126" alt="kuva" src="https://github.com/user-attachments/assets/9f48b282-0297-423f-ac1a-7d11fd14ce78" />
+[kuva treestä]
 
 Teimme tarvittavat alkuasetukset:
 
@@ -23,4 +23,8 @@ Teimme tarvittavat alkuasetukset:
 
 -Hosts.ini -tiedostoon määritimme hallittaviksi koneiksi localhost sekä määritimme `ansible_python_interpreter=/usr/bin/python3` asetuksella python-tulkin.
 
--Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä rooleihin lisäsimme tietoturva -roolin.
+-Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä rooleihin lisäsimme roolit.
+
+### Snapshot
+
+Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa kone on vielä puhdas, ja voimme playbookilla todeta, että se toimii ja tuloksiksi tuli changed eikä ajo ole vain idempotentti.
