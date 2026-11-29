@@ -3,3 +3,10 @@
       name: openssh-server
       state: present
       update_cache: true
+
+- name: Estä root-kirjautuminen SSH:lla
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PermitRootLogin"
+    line: "PermitRootLogin no"
+  notify: Restart sshd
