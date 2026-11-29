@@ -1,4 +1,4 @@
-# Tietoturva asetusten automatisointi ansiblella
+# Tietoturva asetusten automatisointi Ansiblella
 
 Tässä raportissa käydään läpi Jemiman ja Sofian Palvelinten hallinta -kurssin miniprojektin toteutusta ja tuotosta.
 
