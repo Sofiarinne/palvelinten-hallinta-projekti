@@ -18,11 +18,11 @@
     line: "PasswordAuthentication no"
   notify: Restart sshd
 
- - name: Rajoita kirjautumisyritykset
-   lineinfile:
-     path: /etc/ssh/sshd_config
-     regexp: "^#?MaxAuthTries"
-     line: "MaxAuthTries 3"
+- name: Rajoita kirjautumisyritykset
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?MaxAuthTries"
+    line: "MaxAuthTries 3"
   notify: Restart sshd
 
 - name: Estä X11-välitys (graafinen käyttöliittymä)
