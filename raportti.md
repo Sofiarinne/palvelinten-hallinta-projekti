@@ -2,7 +2,7 @@
 
 Tässä raportissa käydään läpi Jemiman ja Sofian Palvelinten hallinta -kurssin miniprojektin toteutusta ja tuotosta.
 
-Projektin aiheena on automatisoida Ansiblella muutamia tärkeitä tietoturva asetuksia Debian 13-virtuaalikoneelle. Automatisoimme palomuuriasetukset, SSH-kovennuksen sekä
+Projektin aiheena on automatisoida Ansiblella muutamia tärkeitä tietoturva asetuksia Debian 13-virtuaalikoneelle. Automatisoimme palomuuriasetukset, SSH-kovennuksen sekä tietoturvapäivitykset.
 
 ## Virtuaalikoneiden asennus
 
