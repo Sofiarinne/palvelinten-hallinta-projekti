@@ -27,11 +27,11 @@ Teimme tarvittavat alkuasetukset:
 
 ### Snapshot
 
-Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa kone on vielä puhdas, ja voimme playbookilla todeta, että se toimii ja tuloksiksi tuli changed eikä ajo ole vain idempotentti.
+Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa koneen asetukset ovat tyhjät, jotta voimme ajaa playbookin saaden tulokseksi changed ja nähdä konkreettisesti ajon onnistuminen.
 
 ### Ansibile toimimaan ilman ssh:ta 
 
-Yksi automatisaation tehtävistämme oli asentaa ssh, joten meidän oli saatava Ansible toimimaan ilman ssh:ta. Lisäsimme hosts.ini -tiedostoon seuraavanlaisen rivin.
+Yksi tehtävistämme oli automatisoida ssh:n asennus, joten meidän oli saatava Ansible toimimaan ilman ssh:ta. Lisäsimme hosts.ini -tiedostoon seuraavanlaisen rivin.
 
 <img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
 
@@ -72,6 +72,24 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 * `Lähtevä liikenne sallinta` sallii koneen muodostaa yhteyksiä ulospäin.
 * `SSH-yhteyden sallinta`, SSH käyttää TCP-protokollaa portissa 22 oletuksena, jonka takia sen käyttö sallitaan tässä. SSH:n käyttämän portin liikenne piti sallia palomuurissa, jotta palvelinta voitaisiin hallita etänä SSH yhteyden avulla.
 * `UFW käyttöönotto` aktivoi määritellyt säännöt.
+
+### SSH kovennus
+
+<img width="320" height="185" alt="kuva" src="https://github.com/user-attachments/assets/80de8e69-e134-4980-8175-c0493c81442d" />
+
+-`lineinfile` -moduuli muokkaa tiedostosta tiettyä riviä
+
+-`path` kertoo mitä tiedostoa muokataan
+
+-`regexp` on hakutyökalu, jolla määritetään mikä rivi tiedostosta korvataan
+
+-`"^#?PermitRootLogin"` ^ = rivin alku, #? = rivillä voi olla #-merkki tai sitten ei, PermitRootLogin = rivin pitää jatkua näillä kirjaimilla
+
+-`line` määrittää sisällön, mitä riville korvataan vanhan sisällön tilalle
+
+-`notify` ajaa handlerin, mikä käynnistää SSH-demonin uudelleen
+
+
 
 
 ## Lähteet
