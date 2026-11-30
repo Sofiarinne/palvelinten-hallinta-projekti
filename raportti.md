@@ -27,7 +27,76 @@ Teimme tarvittavat alkuasetukset:
 
 ### Snapshot
 
-Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa kone on vielä puhdas, ja voimme playbookilla todeta, että se toimii ja tuloksiksi tuli changed eikä ajo ole vain idempotentti.
+Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa koneen asetukset ovat tyhjät, jotta voimme ajaa playbookin saaden tulokseksi changed ja nähdä konkreettisesti ajon onnistuminen.
+
+### Ansibile toimimaan ilman ssh:ta 
+
+Yksi tehtävistämme oli automatisoida ssh:n asennus, joten meidän oli saatava Ansible toimimaan ilman ssh:ta. Lisäsimme hosts.ini -tiedostoon seuraavanlaisen rivin.
 
 <img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
 
+### Palomuurin asennus automaattisesti
+Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: community.general.ufw module – Manage firewall with UFW (n.d).
+`ansible/roles/palomuuri/tasks/main.yml` polkuun asetetaan seuraavat asetukset:
+
+```yaml
+- name: Lataa UFW
+  ansible.builtin.apt:
+  name: ufw
+  state: present
+  update_cache: true
+
+- name: Saapuva liikenne esto
+  community.general.ufw:
+     direction: incoming
+     policy: deny
+
+- name: Lähtevä liikenne sallinta
+  community.general.ufw:
+     direction: outgoing
+     policy: allow
+
+- name: SSH-yhteyden sallinta
+  community.general.ufw:
+     rule: allow
+     port: "22"
+     proto: tcp
+
+- name: UFW käyttöönotto
+  community.general.ufw:
+     state: enabled
+```
+
+* `Lataa UFW` kohta varmistaa, että UFW on asennettuna ja päivittää APT-pakettien tiedot ennen asennusta.
+* `Saapuva liikenne esto` estää ulkopuolelta tulevan liikenteen.
+* `Lähtevä liikenne sallinta` sallii koneen muodostaa yhteyksiä ulospäin.
+* `SSH-yhteyden sallinta`, SSH käyttää TCP-protokollaa portissa 22 oletuksena, jonka takia sen käyttö sallitaan tässä. SSH:n käyttämän portin liikenne piti sallia palomuurissa, jotta palvelinta voitaisiin hallita etänä SSH yhteyden avulla.
+* `UFW käyttöönotto` aktivoi määritellyt säännöt.
+
+### SSH kovennus
+
+<img width="320" height="185" alt="kuva" src="https://github.com/user-attachments/assets/80de8e69-e134-4980-8175-c0493c81442d" />
+
+-`lineinfile` -moduuli muokkaa tiedostosta tiettyä riviä
+
+-`path` kertoo mitä tiedostoa muokataan
+
+-`regexp` on hakutyökalu, jolla määritetään mikä rivi tiedostosta korvataan
+
+-`"^#?PermitRootLogin"` ^ = rivin alku, #? = rivillä voi olla #-merkki tai sitten ei, PermitRootLogin = rivin pitää jatkua näillä kirjaimilla
+
+-`line` määrittää sisällön, mitä riville korvataan vanhan sisällön tilalle
+
+-`notify` ajaa handlerin, mikä käynnistää SSH-demonin uudelleen
+
+
+
+
+## Lähteet
+* Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
+
+* Zakrissoni, D., Kitsik, A. & Munoz, J. Last Updated 30.11.2026.  ansible.builtin.lineinfile module – Manage lines in text files. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html. Luettu: 29.11.2026.
+
+* Dhandala, N. 21.2.2026. How to Use Ansible local Connection Plugin. OneUpTime. Luettavissa: https://oneuptime.com/blog/post/2026-02-21-how-to-use-ansible-local-connection-plugin/view. Luettu 29.11.2026.
+
+* OpenBSD Project. (n.d). sshd_config — OpenSSH daemon configuration file. Luettavissa: https://man.openbsd.org/sshd_config. Luettu 29.11.2026.
