@@ -10,3 +10,26 @@
     regexp: "^#?PermitRootLogin"
     line: "PermitRootLogin no"
   notify: Restart sshd
+
+- name: Estä salasanakirjautuminen SSH:lla
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PasswordAuthentication"
+    line: "PasswordAuthentication no"
+  notify: Restart sshd
+
+ - name: Rajoita kirjautumisyritykset
+   lineinfile:
+     path: /etc/ssh/sshd_config
+     regexp: "^#?MaxAuthTries"
+     line: "MaxAuthTries 3"
+  notify: Restart sshd
+
+- name: Estä X11-välitys (graafinen käyttöliittymä)
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?X11Forwarding"
+    line: "X11Forwarding no"
+  notify: Restart sshd
+ 
+ 
