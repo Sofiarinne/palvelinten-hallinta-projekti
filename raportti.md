@@ -97,4 +97,6 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 
 * Zakrissoni, D., Kitsik, A. & Munoz, J. Last Updated 30.11.2026.  ansible.builtin.lineinfile module – Manage lines in text files. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html. Luettu: 29.11.2026.
 
-* 
+* Dhandala, N. 21.2.2026. How to Use Ansible local Connection Plugin. OneUpTime. Luettavissa: https://oneuptime.com/blog/post/2026-02-21-how-to-use-ansible-local-connection-plugin/view. Luettu 29.11.2026.
+
+* OpenBSD Project. (n.d). sshd_config — OpenSSH daemon configuration file. Luettavissa: https://man.openbsd.org/sshd_config. Luettu 29.11.2026.
