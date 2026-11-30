@@ -35,9 +35,9 @@ Yksi tehtävistämme oli automatisoida ssh:n asennus, joten meidän oli saatava 
 
 <img width="291" height="46" alt="kuva" src="https://github.com/user-attachments/assets/27379470-75a1-4903-9daf-c694f9198699" />
 
-### Palomuurin asennus automaattisesti
+## Palomuurin asennus automaattisesti
 Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: community.general.ufw module – Manage firewall with UFW (n.d).
-`ansible/roles/palomuuri/tasks/main.yml` polkuun asetetaan seuraavat asetukset:
+Ansible kansiossa polkuun `roles/palomuuri/tasks/main.yml` asetetaan seuraavat asetukset:
 
 ```yaml
 - name: Lataa UFW
@@ -66,14 +66,14 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
   community.general.ufw:
      state: enabled
 ```
-
+* `community.general.ufw` on Ansiblen moduuli, josta haetaan UFW-palomuuriin haluttuja asetuksia.
 * `Lataa UFW` kohta varmistaa, että UFW on asennettuna ja päivittää APT-pakettien tiedot ennen asennusta.
 * `Saapuva liikenne esto` estää ulkopuolelta tulevan liikenteen.
 * `Lähtevä liikenne sallinta` sallii koneen muodostaa yhteyksiä ulospäin.
 * `SSH-yhteyden sallinta`, SSH käyttää TCP-protokollaa portissa 22 oletuksena, jonka takia sen käyttö sallitaan tässä. SSH:n käyttämän portin liikenne piti sallia palomuurissa, jotta palvelinta voitaisiin hallita etänä SSH yhteyden avulla.
 * `UFW käyttöönotto` aktivoi määritellyt säännöt.
 
-### SSH kovennus
+## SSH kovennus
 
 <img width="320" height="185" alt="kuva" src="https://github.com/user-attachments/assets/80de8e69-e134-4980-8175-c0493c81442d" />
 
@@ -92,6 +92,7 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 <img width="518" height="318" alt="kuva" src="https://github.com/user-attachments/assets/9c1f4b7b-a8a6-43a3-886a-24826493c8e1" />
 
 ## Automatisoidaan tietoturvapäivitykset
+Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Updates with Ansible artikkelia. Tässä koodissa ladataan unattended-upgrades, määritetään tietoturvapäivitysten asetukset ja otetaan automaattiset päivitykset käyttöön päivittäin. Koodi tehdään ansible kansiossa polkuun `roles/päivitykset/tasks/main.yml`.
 
 ```yaml
 - name: Lataa unattended-upgrades
@@ -115,9 +116,30 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
       APT::Periodic::Update-Package-Lists "1";
       APT::Periodic::Unattended-Upgrade "1";
 ```
+* `Lataa unattended-upgrades` kohta lataa unattended-upgrades ohjelman ja varmistaa, että se on asennettu. Unattended-upgrades on ohjelma, joka lataa tietoturvapäivityksiä automaattisesti.
+  
+* `Määritä tietoturvapäivitykset` kohdassa:
+  * `ansible.builtin.copy` luo tai muokkaa tiedostoa. Tässä kohdassa muokataan 50unattended-upgrades sisältöä.
+  * `dest: /etc/apt/apt.conf.d/50unattended-upgrades` dest kertoo mihin tiedosto tallennetaan. 50unattended-upgrades sisällä määritellään, millaisia päivityksiä unattended-upgrades asentaa automaattisesti. 50unattended-upgrades tulee unattended-upgrades ohjelman asennuksen mukana.
+  * `content: |` määrittää tiedoston sisällön.
+  * `Unattended-Upgrade::Allowed-Origins` määrittää mistä pakettivarastosta unattended-upgrades saa hakea ja asentaa päivityksiä.
+    * `"${distro_id}:${distro_codename}-security";};` kohdassa `${distro_id}:` kohtaan määrittyy käyttöjärjestelmän nimi, `${distro_codename}` kohtaan määrittyy järjestelmän koodinimi ja `-security` määrittää, että asennetaan tietoturvaan liittyviä päivityksiä.
+  * `Unattended-Upgrade::Automatic-Reboot "false";` estää automaattisen uudelleenkäynnistyksen päivitysten jälkeen.
+    
+* `Automaattisten päivitysten käyttöönotto päivittäin` kohdassa:
+  * `ansible.builtin.copy` luo tai muokkaa tiedostoa. Tässä luodaan 20auto-upgrades tiedosto.
+  * `dest: /etc/apt/apt.conf.d/20auto-upgrades` dest kertoo mihin tiedosto tallennetaan. Luodaan 20auto-upgrades. Se käyttää APT:n automaattisten päivitysten asetustiedostoja.
+  * `APT::Periodic::Update-Package-Lists "1";` kohdassa `APT::Periodic` liittyy APT:n ajastettuihin toimintoihin ja tässä se päivittää pakettiluettelot kerran päivässä.
+  * `APT::Periodic::Unattended-Upgrade "1";` suorittaa automaattisesti päivitykset kerran päivässä, jotka ylempi koodi kertoi.
 
 ## Lähteet
+* Hiller, D. 1.2.2026. Automatic Security Updates with Ansible. Hillerdaniel. Luettavissa: https://hillerdaniel.de/en/blog/ansible-security-updates. Luettu: 30.11.2026.
+
 * Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
+
+* Ubuntu Server Documentation. (n.d). Automatic updates. Ubuntu Server. Luettavissa: https://ubuntu.com/server/docs/how-to/software/automatic-updates. Luettu: 30.11.2026.
+
+* Ansible Community Documentation. (n.d). ansible.builtin.copy module - Copy files to remote locations. Ansible. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/copy_module.html. Luettu: 30.11.2026.
 
 * Zakrissoni, D., Kitsik, A. & Munoz, J. Last Updated 30.11.2026.  ansible.builtin.lineinfile module – Manage lines in text files. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html. Luettu: 29.11.2026.
 
