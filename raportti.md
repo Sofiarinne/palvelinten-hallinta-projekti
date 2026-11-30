@@ -91,6 +91,30 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 
 <img width="518" height="318" alt="kuva" src="https://github.com/user-attachments/assets/9c1f4b7b-a8a6-43a3-886a-24826493c8e1" />
 
+## Automatisoidaan tietoturvapäivitykset
+
+```yaml
+- name: Lataa unattended-upgrades
+  ansible.builtin.apt:
+    name: unattended-upgrades
+    state: present
+
+- name: Määritä tietoturvapäivitykset
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/50unattended-upgrades
+    content: |
+      Unattended-Upgrade::Allowed-Origins {
+        "${distro_id}:${distro_codename}-security";
+      };
+      Unattended-Upgrade::Automatic-Reboot "false";
+    
+- name: Automaattisten päivitysten käyttöönotto päivittäin
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+``
 
 ## Lähteet
 * Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
