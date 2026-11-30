@@ -94,3 +94,7 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 
 ## Lähteet
 * Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
+
+* Zakrissoni, D., Kitsik, A. & Munoz, J. Last Updated 30.11.2026.  ansible.builtin.lineinfile module – Manage lines in text files. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html. Luettu: 29.11.2026.
+
+* 
