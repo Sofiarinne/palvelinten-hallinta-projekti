@@ -114,7 +114,7 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
     content: |
       APT::Periodic::Update-Package-Lists "1";
       APT::Periodic::Unattended-Upgrade "1";
-``
+```
 
 ## Lähteet
 * Ovcharenko, A., Keskikangas, J & Kitsik, A. (n.d). community.general.ufw module – Manage firewall with UFW. Ansible Community Documentation. Luettavissa: https://docs.ansible.com/projects/ansible/devel/collections/community/general/ufw_module.html. Luettu: 29.11.2026.
