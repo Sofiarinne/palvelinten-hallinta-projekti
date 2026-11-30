@@ -89,7 +89,7 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 
 -`notify` ajaa handlerin, mikä käynnistää SSH-demonin uudelleen
 
-
+<img width="518" height="318" alt="kuva" src="https://github.com/user-attachments/assets/9c1f4b7b-a8a6-43a3-886a-24826493c8e1" />
 
 
 ## Lähteet
@@ -99,4 +99,6 @@ Tämän koodin suorittamiseen on käytetty Ansible Community Documentation: comm
 
 * Dhandala, N. 21.2.2026. How to Use Ansible local Connection Plugin. OneUpTime. Luettavissa: https://oneuptime.com/blog/post/2026-02-21-how-to-use-ansible-local-connection-plugin/view. Luettu 29.11.2026.
 
-* OpenBSD Project. (n.d). sshd_config — OpenSSH daemon configuration file. Luettavissa: https://man.openbsd.org/sshd_config. Luettu 29.11.2026.
+* OpenBSD Project. 30.10.2026. sshd_config — OpenSSH daemon configuration file. Luettavissa: https://man.openbsd.org/sshd_config. Luettu 29.11.2026.
+
+* Debian ManPages. 15.2.2025. sshd_config — OpenSSH daemon configuration file. Luettavissa: https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html. Luettu 30.11.2026
