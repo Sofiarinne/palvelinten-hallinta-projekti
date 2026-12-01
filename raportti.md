@@ -131,6 +131,10 @@ Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Up
   * `dest: /etc/apt/apt.conf.d/20auto-upgrades` dest kertoo mihin tiedosto tallennetaan. Luodaan 20auto-upgrades. Se käyttää APT:n automaattisten päivitysten asetustiedostoja.
   * `APT::Periodic::Update-Package-Lists "1";` kohdassa `APT::Periodic` liittyy APT:n ajastettuihin toimintoihin ja tässä se päivittää pakettiluettelot kerran päivässä.
   * `APT::Periodic::Unattended-Upgrade "1";` suorittaa automaattisesti päivitykset kerran päivässä, jotka ylempi koodi kertoi.
+ 
+## Linkki kloonaamista varten
+
+git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git
 
 ## Lähteet
 * Hiller, D. 1.2.2026. Automatic Security Updates with Ansible. Hillerdaniel. Luettavissa: https://hillerdaniel.de/en/blog/ansible-security-updates. Luettu: 30.11.2026.
