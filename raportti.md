@@ -14,7 +14,10 @@ Asennuksen yhteydessä loimme sudo käyttäjät. Asensimme koneille tarvittavat 
 Kloonauksen yhteydessä koneillemme tuli automaattisesti palvelinten-hallinta-projekti -niminen kansio, jonka sisään loimme ansible -kansion, jonka 
 sisään aloimme työstämään projektia.
 
-[kuva treestä]
+### Puurakenne:
+
+<img width="253" height="242" alt="kuva" src="https://github.com/user-attachments/assets/efe22037-59a4-4dd4-aad8-39a41e57e4b2" />
+
 
 Teimme tarvittavat alkuasetukset:
 
