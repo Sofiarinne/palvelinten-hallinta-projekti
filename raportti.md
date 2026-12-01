@@ -9,8 +9,7 @@ Projektin aiheena on automatisoida Ansiblella muutamia tärkeitä tietoturva ase
 Ensin asensimme itsellemme uudet Debian 13-virtuaalikoneet, jotta saimme työalustaksi tyhjät pohjat. Tähän käytimme ohjeena Punnalan raporttia 
 (https://github.com/punnalathomas/linux-course/blob/main/h1-installing-linux.md).
 
-Asennuksen yhteydessä loimme sudo käyttäjät. Asensimme koneille tarvittavat työkalut: gitin, ansiblen, micron ja treen. Teimme ssh-avaimet, jotka linkitimme GitHubeihimme
-ja kloonasimme repositorion koneisiimme. 
+Asennuksen yhteydessä loimme sudo käyttäjät. Asensimme koneille tarvittavat työkalut: gitin, ansiblen, micron ja treen. Teimme ssh-avaimet, jotka linkitimme GitHubeihimme ja kloonasimme repositorion koneisiimme. 
 
 Kloonauksen yhteydessä koneillemme tuli automaattisesti palvelinten-hallinta-projekti -niminen kansio, jonka sisään loimme ansible -kansion, jonka 
 sisään aloimme työstämään projektia.
@@ -19,15 +18,15 @@ sisään aloimme työstämään projektia.
 
 Teimme tarvittavat alkuasetukset:
 
--Ansible.cfg -tiedostoon määritimme inventoryn (hosts.ini) ja `display_args_to_stdout = true`, jotta ajo tulostaa tehtävien argumentit.
+-Ansible.cfg -tiedostoon määritimme inventoryn (hosts.ini) ja `display_args_to_stdout = true`, jotta playbookin ajo tulostaa tehtävien argumentit.
 
 -Hosts.ini -tiedostoon määritimme hallittaviksi koneiksi localhost sekä määritimme `ansible_python_interpreter=/usr/bin/python3` asetuksella python-tulkin.
 
--Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä rooleihin lisäsimme roolit.
+-Site.yml -tiedostoon määritimme `hosts:all`, `become:true`, jotta Ansible voi käyttää sudoa sekä lisäsimme roolit
 
 ### Snapshot
 
-Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa koneen asetukset ovat tyhjät, jotta voimme ajaa playbookin saaden tulokseksi changed ja nähdä konkreettisesti ajon onnistuminen.
+Tässä vaiheessa otimme snapshotin koneen nykyisestä tilasta, kun tietoturva-asetuksia ei oltu vielä tehty. Tämä siksi, koska teimme projektin tekovaiheessa testiajoja, jolloin asetukset tulivat voimaan. Lopuksi voimme palata tilaan, jossa koneen asetukset ovat tyhjät, jotta voimme ajaa playbookin saaden tulokseksi changed ja nähdä konkreettisesti muutokset.
 
 ### Ansibile toimimaan ilman ssh:ta 
 
