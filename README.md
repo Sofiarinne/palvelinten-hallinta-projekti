@@ -18,3 +18,7 @@ Jemima ja Sofia. Debian 13 kone. Projektissa ladataan ja automatisoidaan Ansible
 ### Site.yml
 <img width="92" height="59" alt="image" src="https://github.com/user-attachments/assets/fdfc3ba3-f944-466e-9c55-fcc4e5403089" />
 
+## Linkki kloonausta varten
+
+git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git
+
