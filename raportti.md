@@ -138,7 +138,7 @@ Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Up
  
 ## Linkki kloonaamista varten
 
-git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git
+[git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git](https://github.com/Sofiarinne/palvelinten-hallinta-projekti.git)
 
 ## Lähteet
 * Hiller, D. 1.2.2026. Automatic Security Updates with Ansible. Hillerdaniel. Luettavissa: https://hillerdaniel.de/en/blog/ansible-security-updates. Luettu: 30.11.2026.
