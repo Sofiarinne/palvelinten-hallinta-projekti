@@ -93,7 +93,7 @@ Ansible kansiossa polkuun `roles/palomuuri/tasks/main.yml` asetetaan seuraavat a
 
 <img width="518" height="318" alt="kuva" src="https://github.com/user-attachments/assets/9c1f4b7b-a8a6-43a3-886a-24826493c8e1" />
 
--Vaikka salasanakirjautumisen esto ja kirjautumisyritysten rajoittaminen menevät vähän ns. päällekkäin, tietoturvassa on silti hyvä, että suojaudutaan kerroksellisesti ja monella tasolla.
+-Vaikka salasanakirjautumisen esto ja kirjautumisyritysten rajoittaminen menevät vähän ns. päällekkäin eikä kirjautumisyritysten rajoitus tuo paljoa lisäarvoa, tietoturvassa on silti hyvä, että suojaudutaan kerroksellisesti ja monella tasolla.
 
 ## Automatisoidaan tietoturvapäivitykset
 Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Updates with Ansible artikkelia. Tässä koodissa ladataan unattended-upgrades, määritetään tietoturvapäivitysten asetukset ja otetaan automaattiset päivitykset käyttöön päivittäin. Koodi tehdään ansible kansiossa polkuun `roles/päivitykset/tasks/main.yml`.
