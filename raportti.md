@@ -136,6 +136,10 @@ Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Up
   * `APT::Periodic::Update-Package-Lists "1";` kohdassa `APT::Periodic` liittyy APT:n ajastettuihin toimintoihin ja tässä se päivittää pakettiluettelot kerran päivässä.
   * `APT::Periodic::Unattended-Upgrade "1";` suorittaa automaattisesti päivitykset kerran päivässä, jotka ylempi koodi kertoi.
  
+## Playbookin ajo
+
+<img width="626" height="217" alt="kuva" src="https://github.com/user-attachments/assets/b4fdd426-8258-4f3d-9b80-2897265907fd" />
+
 ## Linkki kloonaamista varten
 
 [git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git](https://github.com/Sofiarinne/palvelinten-hallinta-projekti.git)
