@@ -140,6 +140,11 @@ Tämän koodin tekemiseen on käytetty apuna Hillerin 2026 Automatic Security Up
 
 <img width="626" height="217" alt="kuva" src="https://github.com/user-attachments/assets/b4fdd426-8258-4f3d-9b80-2897265907fd" />
 
+### Ensimmäisen ajon jälkeen se on idempotentti.
+
+<img width="620" height="136" alt="kuva" src="https://github.com/user-attachments/assets/8139af04-2268-4c85-91f8-1bba66c9133b" />
+
+
 ## Linkki kloonaamista varten
 
 [git@github.com:Sofiarinne/palvelinten-hallinta-projekti.git](https://github.com/Sofiarinne/palvelinten-hallinta-projekti.git)
